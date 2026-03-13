@@ -1,0 +1,119 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: all var(--transition-normal);
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-primary);
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.size-sm {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.size-md {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+}
+
+.size-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* Variants */
+.variant-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+.variant-primary:hover:not(.disabled) {
+  background-color: var(--color-primary-light);
+  transform: translateY(-1px);
+}
+.variant-primary:active:not(.disabled) {
+  transform: translateY(0);
+}
+
+.variant-secondary {
+  background-color: #E2E8F0;
+  color: var(--color-text-main);
+}
+.variant-secondary:hover:not(.disabled) {
+  background-color: #CBD5E1;
+}
+
+.variant-outline {
+  background-color: transparent;
+  color: var(--color-text-main);
+  border-color: var(--border-color);
+}
+.variant-outline:hover:not(.disabled) {
+  background-color: var(--color-background);
+  border-color: #94A3B8;
+}
+
+.variant-ghost {
+  background-color: transparent;
+  color: var(--color-text-main);
+}
+.variant-ghost:hover:not(.disabled) {
+  background-color: var(--color-background);
+}
+
+.variant-danger {
+  background-color: var(--color-error);
+  color: var(--color-white);
+}
+.variant-danger:hover:not(.disabled) {
+  background-color: #DC2626; /* Tailwind Red 600 */
+}
+
+/* Loading State */
+.content {
+  transition: opacity var(--transition-fast);
+}
+
+.contentHidden {
+  opacity: 0;
+}
+
+.spinnerWrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

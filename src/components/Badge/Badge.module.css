@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.variant-default {
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  border-color: var(--border-color);
+}
+
+.variant-success {
+  background-color: #D1FAE5; /* Tailwind Emerald 100 */
+  color: #065F46; /* Tailwind Emerald 800 */
+  border-color: #A7F3D0;
+}
+
+.variant-warning {
+  background-color: #FEF3C7; /* Tailwind Amber 100 */
+  color: #92400E; /* Tailwind Amber 800 */
+  border-color: #FDE68A;
+}
+
+.variant-error {
+  background-color: #FEE2E2; /* Tailwind Red 100 */
+  color: #991B1B; /* Tailwind Red 800 */
+  border-color: #FECACA;
+}
+
+.variant-info {
+  background-color: #DBEAFE; /* Tailwind Blue 100 */
+  color: #1E40AF; /* Tailwind Blue 800 */
+  border-color: #BFDBFE;
+}
