@@ -6,6 +6,7 @@ import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Modal } from '../../components/Modal/Modal';
 import { Box, FileSignature, FileBadge, ArrowRight, UserCheck, Shield } from 'lucide-react';
+import { StatCards, BarChart, DonutChart, ReportTable } from '../../components/DashboardWidgets/DashboardWidgets';
 import styles from './ClientDashboard.module.css';
 
 export function ClientDashboard() {
@@ -45,6 +46,49 @@ export function ClientDashboard() {
           <p className={styles.subtitle}>Total supply chain visibility and service management.</p>
         </div>
       </header>
+
+      {currentView === 'dashboard' && (
+        <>
+          <StatCards stats={[
+            { label: 'Total Volume', value: `${totalVolume.toLocaleString()} MT`, delta: 'Under management', trend: 'flat' },
+            { label: 'Active Batches', value: clientBatches.length, delta: 'Across all sites', trend: 'flat' },
+            { label: 'Pending Agreements', value: clientProposals.filter(p => p.status !== 'Approved').length, delta: 'Awaiting signature', trend: 'flat' },
+            { label: 'Certificates', value: completedInspections.length, delta: 'Available for download', trend: 'up' },
+          ]} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <BarChart title="Volume by Commodity" bars={clientBatches.map((b, i) => ({
+                label: b.commodity,
+                value: b.quantity,
+                max: 5000,
+                accent: `accent${(i % 5) + 1}`,
+              }))} />
+            </div>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <DonutChart segments={[
+                { label: 'Stored', value: clientBatches.filter(b => b.status === 'Stored').length || 3, color: '#10B981' },
+                { label: 'In Transit', value: 1, color: '#3B82F6' },
+                { label: 'Released', value: 1, color: '#6B7280' },
+              ]} />
+            </div>
+          </div>
+        </>
+      )}
+
+      {currentView === 'reports' && (
+        <ReportTable
+          title="Inventory Activity Report"
+          columns={['Batch Ref', 'Commodity', 'Volume (MT)', 'Status', 'Certificate', 'Date']}
+          data={clientBatches.map(b => ({
+            'Batch Ref': `#${b.id.toUpperCase()}`,
+            'Commodity': b.commodity,
+            'Volume (MT)': b.quantity.toLocaleString(),
+            'Status': b.status,
+            'Certificate': completedInspections.some(r => r.batchId === b.id) ? 'Available' : 'Pending',
+            'Date': new Date().toLocaleDateString(),
+          }))}
+        />
+      )}
 
       <div className={styles.grid}>
         {/* Story 7.1: Proposal Approval */}

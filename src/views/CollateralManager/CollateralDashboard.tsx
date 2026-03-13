@@ -6,6 +6,7 @@ import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Modal } from '../../components/Modal/Modal';
 import { Map, Camera, ShieldAlert, CheckCircle } from 'lucide-react';
+import { StatCards, BarChart, DonutChart, ReportTable } from '../../components/DashboardWidgets/DashboardWidgets';
 import styles from './CollateralDashboard.module.css';
 
 export function CollateralDashboard() {
@@ -32,6 +33,49 @@ export function CollateralDashboard() {
           <p className={styles.subtitle}>Inventory integrity, grid mapping, and security orchestration</p>
         </div>
       </header>
+
+      {currentView === 'dashboard' && (
+        <>
+          <StatCards stats={[
+            { label: 'Total Zones', value: gridZones.length, delta: 'All monitored', trend: 'flat' },
+            { label: 'Active Batches', value: inventoryBatches.length, delta: '+3 this week', trend: 'up' },
+            { label: 'Pending Releases', value: releaseRequests.filter(r => r.status === 'Pending Bank Approval').length, delta: 'Awaiting bank', trend: 'flat' },
+            { label: 'Zone Utilization', value: '76%', delta: '+4% vs last month', trend: 'up' },
+          ]} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <BarChart title="Inventory by Zone" bars={gridZones.map((z, i) => ({
+                label: z.name.split(' - ')[0] || z.name,
+                value: inventoryBatches.filter(b => b.gridZoneId === z.id).reduce((s, b) => s + b.quantity, 0),
+                max: 5000,
+                accent: `accent${(i % 5) + 1}`,
+              }))} />
+            </div>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <DonutChart segments={[
+                { label: 'Stored', value: inventoryBatches.filter(b => b.status === 'Stored').length || 4, color: '#10B981' },
+                { label: 'Pending Intake', value: inventoryBatches.filter(b => b.status === 'Pending Intake').length || 2, color: '#F59E0B' },
+                { label: 'Released', value: 1, color: '#6B7280' },
+              ]} />
+            </div>
+          </div>
+        </>
+      )}
+
+      {currentView === 'reports' && (
+        <ReportTable
+          title="Inventory Holdings Report"
+          columns={['Batch Ref', 'Client', 'Commodity', 'Volume (MT)', 'Zone', 'Status']}
+          data={inventoryBatches.map(b => ({
+            'Batch Ref': `#${b.id.toUpperCase()}`,
+            'Client': b.clientName,
+            'Commodity': b.commodity,
+            'Volume (MT)': b.quantity.toLocaleString(),
+            'Zone': gridZones.find(z => z.id === b.gridZoneId)?.name || 'Unassigned',
+            'Status': b.status,
+          }))}
+        />
+      )}
 
       <div className={styles.grid}>
         {/* Story 2.1 & 2.2: Grid Mapping & Security Monitoring */}

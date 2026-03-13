@@ -5,6 +5,7 @@ import { Card, CardContent } from '../../components/Card/Card';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Camera, WifiOff, Wifi, CloudOff, CloudLightning, FileText, CheckCircle, UploadCloud, Map } from 'lucide-react';
+import { StatCards, BarChart, ReportTable } from '../../components/DashboardWidgets/DashboardWidgets';
 import styles from './InspectorApp.module.css';
 
 export function InspectorApp() {
@@ -102,6 +103,41 @@ export function InspectorApp() {
 
         {/* Main App Content */}
         <div className={styles.appContent}>
+
+          {currentView === 'dashboard' && (
+            <>
+              <StatCards stats={[
+                { label: 'Tasks Completed', value: 18, delta: 'This week', trend: 'up' },
+                { label: 'Pending Inspections', value: storedBatches.length, delta: 'Assigned', trend: 'flat' },
+                { label: 'Photos Captured', value: 47, delta: '+12 today', trend: 'up' },
+                { label: 'Offline Submissions', value: 3, delta: 'Awaiting sync', trend: 'flat' },
+              ]} />
+              <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+                <BarChart title="Daily Completions (This Week)" bars={[
+                  { label: 'Mon', value: 4, max: 8, accent: 'accent5' },
+                  { label: 'Tue', value: 6, max: 8, accent: 'accent5' },
+                  { label: 'Wed', value: 3, max: 8, accent: 'accent2' },
+                  { label: 'Thu', value: 5, max: 8, accent: 'accent5' },
+                  { label: 'Fri', value: 0, max: 8, accent: 'accent1' },
+                ]} />
+              </div>
+            </>
+          )}
+
+          {currentView === 'reports' && (
+            <ReportTable
+              title="Inspection Submission Log"
+              columns={['Batch Ref', 'Commodity', 'Type', 'Photos', 'Status', 'Date']}
+              data={storedBatches.map(b => ({
+                'Batch Ref': `#${b.id.toUpperCase()}`,
+                'Commodity': b.commodity,
+                'Type': 'QC Arrival',
+                'Photos': '3',
+                'Status': 'Submitted',
+                'Date': new Date().toLocaleDateString(),
+              }))}
+            />
+          )}
           
           {currentView === 'overview' && !activeTask && (
             <div className={styles.taskList}>

@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '../../components/Card/
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { ShieldCheck, Plus, FileSignature, Settings } from 'lucide-react';
+import { StatCards, BarChart, DonutChart, ReportTable } from '../../components/DashboardWidgets/DashboardWidgets';
 import styles from './AdminDashboard.module.css';
 
 export function AdminDashboard() {
@@ -41,6 +42,45 @@ export function AdminDashboard() {
           <p className={styles.subtitle}>Manage tenants, platform governance, and system compliance</p>
         </div>
       </header>
+      {currentView === 'dashboard' && (
+        <>
+          <StatCards stats={[
+            { label: 'Active Clients', value: clients.length, delta: '+2 this quarter', trend: 'up' },
+            { label: 'Platform Users', value: 42, delta: '+5 vs last month', trend: 'up' },
+            { label: 'Proposals Sent', value: 12, delta: '3 awaiting signature', trend: 'flat' },
+            { label: 'Compliance Score', value: '98.2%', delta: '+0.5%', trend: 'up' },
+          ]} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <BarChart title="Onboarding Pipeline" bars={[
+                { label: 'Digital-Ready', value: 8, max: 15, accent: 'accent5' },
+                { label: 'Paper-Heavy', value: 4, max: 15, accent: 'accent2' },
+                { label: 'Pending', value: 3, max: 15, accent: 'accent1' },
+              ]} />
+            </div>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <DonutChart segments={[
+                { label: 'Active', value: clients.filter(c => c.onboardingStatus === 'Active').length || 5, color: '#10B981' },
+                { label: 'Onboarding', value: 3, color: '#F59E0B' },
+                { label: 'Pending', value: 2, color: '#6B7280' },
+              ]} />
+            </div>
+          </div>
+        </>
+      )}
+
+      {currentView === 'reports' && (
+        <ReportTable
+          title="System Audit Trail"
+          columns={['Timestamp', 'User', 'Action', 'Details']}
+          data={auditLogs.map(log => ({
+            'Timestamp': new Date(log.timestamp).toLocaleString(),
+            'User': log.userName,
+            'Action': log.action,
+            'Details': log.details,
+          }))}
+        />
+      )}
 
       <div className={styles.grid}>
         {/* Story 1.2: Proposal Generation */}

@@ -6,6 +6,7 @@ import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Modal } from '../../components/Modal/Modal';
 import { TrendingUp, ShieldCheck, Camera, BellRing, Check, X } from 'lucide-react';
+import { StatCards, BarChart, DonutChart, ReportTable } from '../../components/DashboardWidgets/DashboardWidgets';
 import styles from './BankDashboard.module.css';
 
 export function BankDashboard() {
@@ -48,6 +49,48 @@ export function BankDashboard() {
            <span className={styles.exposureValue}>{totalExposureMT.toLocaleString()} MT</span>
         </div>
       </header>
+
+      {currentView === 'dashboard' && (
+        <>
+          <StatCards stats={[
+            { label: 'Total Exposure', value: `${totalExposureMT.toLocaleString()} MT`, delta: 'Across all pledges', trend: 'flat' },
+            { label: 'Active Pledges', value: pledgedBatches.length, delta: 'Under management', trend: 'flat' },
+            { label: 'Pending Releases', value: pendingRequests.length, delta: 'Awaiting authorization', trend: 'flat' },
+            { label: 'Active Alerts', value: bankAlerts.length, delta: bankAlerts.length > 0 ? 'Requires attention' : 'All clear', trend: bankAlerts.length > 0 ? 'down' : 'up' },
+          ]} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <BarChart title="Exposure by Commodity" bars={[
+                { label: 'Maize', value: 3200, max: 5000, accent: 'accent2' },
+                { label: 'Wheat', value: 1800, max: 5000, accent: 'accent1' },
+                { label: 'Soybean', value: 950, max: 5000, accent: 'accent5' },
+              ]} />
+            </div>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <DonutChart segments={[
+                { label: 'Stored', value: pledgedBatches.filter(b => b.status === 'Stored').length || 3, color: '#10B981' },
+                { label: 'Release Pending', value: pendingRequests.length || 1, color: '#F59E0B' },
+                { label: 'Released', value: 1, color: '#6B7280' },
+              ]} />
+            </div>
+          </div>
+        </>
+      )}
+
+      {currentView === 'reports' && (
+        <ReportTable
+          title="Exposure & Authorization Log"
+          columns={['Batch Ref', 'Client', 'Commodity', 'Volume (MT)', 'Status', 'Last Verified']}
+          data={pledgedBatches.map(b => ({
+            'Batch Ref': `#${b.id.toUpperCase()}`,
+            'Client': b.clientName,
+            'Commodity': b.commodity,
+            'Volume (MT)': b.quantity.toLocaleString(),
+            'Status': b.status,
+            'Last Verified': new Date().toLocaleDateString(),
+          }))}
+        />
+      )}
 
       <div className={styles.grid}>
         {/* Story 6.1 & 6.2: Exposure Dashboard & Geofenced Video Gateway */}

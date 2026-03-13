@@ -6,6 +6,7 @@ import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Modal } from '../../components/Modal/Modal';
 import { ClipboardList, Sparkles, CheckSquare, FileBadge, CheckCircle, XCircle } from 'lucide-react';
+import { StatCards, BarChart, DonutChart, ReportTable } from '../../components/DashboardWidgets/DashboardWidgets';
 import styles from './InspectionDashboard.module.css';
 
 export function InspectionDashboard() {
@@ -73,6 +74,47 @@ export function InspectionDashboard() {
           <p className={styles.subtitle}>Protocol creation, field QA, and certificate generation</p>
         </div>
       </header>
+
+      {currentView === 'dashboard' && (
+        <>
+          <StatCards stats={[
+            { label: 'Pending Reviews', value: pendingReports.length, delta: 'Awaiting QC', trend: 'flat' },
+            { label: 'Approved This Month', value: 28, delta: '+12% vs last month', trend: 'up' },
+            { label: 'Avg Turnaround', value: '4.2h', delta: '-0.8h improvement', trend: 'up' },
+            { label: 'Certificates Issued', value: 24, delta: 'This month', trend: 'flat' },
+          ]} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <BarChart title="Inspections by Type" bars={[
+                { label: 'QC Arrival', value: 15, max: 20, accent: 'accent1' },
+                { label: 'Routine', value: 12, max: 20, accent: 'accent5' },
+                { label: 'Dispatch', value: 5, max: 20, accent: 'accent2' },
+              ]} />
+            </div>
+            <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+              <DonutChart segments={[
+                { label: 'Approved', value: 24, color: '#10B981' },
+                { label: 'Returned', value: 3, color: '#EF4444' },
+                { label: 'Submitted', value: pendingReports.length || 1, color: '#F59E0B' },
+              ]} />
+            </div>
+          </div>
+        </>
+      )}
+
+      {currentView === 'reports' && (
+        <ReportTable
+          title="Inspection History"
+          columns={['Report Ref', 'Batch', 'Type', 'Status', 'Date']}
+          data={inspectionReports.map(r => ({
+            'Report Ref': `#${r.id.substring(r.id.length - 6)}`,
+            'Batch': `#${r.batchId.toUpperCase()}`,
+            'Type': r.type,
+            'Status': r.status,
+            'Date': new Date(r.createdAt).toLocaleDateString(),
+          }))}
+        />
+      )}
 
       <div className={styles.grid}>
         {/* Story 4.1: AI Workflows */}

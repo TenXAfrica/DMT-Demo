@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Outlet, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAppData } from '../../context/AppDataContext';
 import { 
-  Building, LayoutDashboard, FileText, Database, Shield, CheckSquare, Camera, ArrowRightLeft, Menu, X, Map 
+  Building, LayoutDashboard, FileText, Database, Shield, CheckSquare, Camera, ArrowRightLeft, Menu, X, Map, BarChart3, ClipboardList 
 } from 'lucide-react';
 import { Button } from '../Button/Button';
 import styles from './Layout.module.css';
@@ -25,34 +25,47 @@ export function Layout() {
   const getNavItems = () => {
     switch(currentUser.role) {
       case 'DMT_ADMIN': return [
+        { label: 'Dashboard', icon: <BarChart3 size={20} />, view: 'dashboard' },
         { label: 'Platform Overview', icon: <Shield size={20} />, view: 'overview' },
         { label: 'Multi-Tenant Setup', icon: <Building size={20} />, view: 'tenants' },
-        { label: 'Proposals', icon: <FileText size={20} />, view: 'proposals' }
+        { label: 'Proposals', icon: <FileText size={20} />, view: 'proposals' },
+        { label: 'Reports', icon: <ClipboardList size={20} />, view: 'reports' }
       ];
       case 'COLLATERAL_MANAGER': return [
-        { label: 'Platform Overview', icon: <LayoutDashboard size={20} />, view: 'overview' },
+        { label: 'Dashboard', icon: <BarChart3 size={20} />, view: 'dashboard' },
         { label: 'Grid Tracking', icon: <Map size={20} />, view: 'grid' },
-        { label: 'Security Approval', icon: <Shield size={20} />, view: 'security' }
+        { label: 'Security Approval', icon: <Shield size={20} />, view: 'security' },
+        { label: 'Reports', icon: <ClipboardList size={20} />, view: 'reports' }
       ];
       case 'INVENTORY_CLERK': return [
+        { label: 'Dashboard', icon: <BarChart3 size={20} />, view: 'dashboard' },
         { label: 'Intake Desk', icon: <CheckSquare size={20} />, view: 'overview' },
-        { label: 'Bulk Imports', icon: <Database size={20} />, view: 'bulk' }
+        { label: 'Bulk Imports', icon: <Database size={20} />, view: 'bulk' },
+        { label: 'Reports', icon: <ClipboardList size={20} />, view: 'reports' }
       ];
       case 'INSPECTION_MANAGER': return [
+        { label: 'Dashboard', icon: <BarChart3 size={20} />, view: 'dashboard' },
         { label: 'QC Review Hub', icon: <CheckSquare size={20} />, view: 'overview' },
-        { label: 'AI Checklists', icon: <FileText size={20} />, view: 'checklists' }
+        { label: 'AI Checklists', icon: <FileText size={20} />, view: 'checklists' },
+        { label: 'Reports', icon: <ClipboardList size={20} />, view: 'reports' }
       ];
       case 'FIELD_INSPECTOR': return [
+        { label: 'Dashboard', icon: <BarChart3 size={20} />, view: 'dashboard' },
         { label: 'My Tasks', icon: <CheckSquare size={20} />, view: 'overview' },
-        { label: 'Sync Status', icon: <Database size={20} />, view: 'sync' }
+        { label: 'Sync Status', icon: <Database size={20} />, view: 'sync' },
+        { label: 'Reports', icon: <ClipboardList size={20} />, view: 'reports' }
       ];
       case 'FINANCING_BANK': return [
+        { label: 'Dashboard', icon: <BarChart3 size={20} />, view: 'dashboard' },
         { label: 'Exposure Portfolio', icon: <LayoutDashboard size={20} />, view: 'overview' },
-        { label: 'Live Gateways', icon: <Camera size={20} />, view: 'cctv' }
+        { label: 'Live Gateways', icon: <Camera size={20} />, view: 'cctv' },
+        { label: 'Reports', icon: <ClipboardList size={20} />, view: 'reports' }
       ];
       case 'CLIENT_DEPOSITOR': return [
+        { label: 'Dashboard', icon: <BarChart3 size={20} />, view: 'dashboard' },
         { label: 'My Portfolio', icon: <LayoutDashboard size={20} />, view: 'overview' },
-        { label: 'Agreements', icon: <FileText size={20} />, view: 'agreements' }
+        { label: 'Agreements', icon: <FileText size={20} />, view: 'agreements' },
+        { label: 'Reports', icon: <ClipboardList size={20} />, view: 'reports' }
       ];
       default: return [];
     }

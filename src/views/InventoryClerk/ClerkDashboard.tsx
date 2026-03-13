@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '../../components/Card/
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { FileText, UploadCloud, AlertTriangle, CheckCircle, Upload } from 'lucide-react';
+import { StatCards, BarChart, ReportTable } from '../../components/DashboardWidgets/DashboardWidgets';
 import styles from './ClerkDashboard.module.css';
 import type { InventoryBatch } from '../../types';
 
@@ -16,6 +17,7 @@ export function ClerkDashboard() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get('view') === 'bulk' ? 'bulk' : 'ocr';
+  const currentView = searchParams.get('view') || 'overview';
 
   const [selectedBatch, setSelectedBatch] = useState<InventoryBatch | null>(pendingIntake[0] || null);
 
@@ -56,6 +58,41 @@ export function ClerkDashboard() {
           <p className={styles.subtitle}>Digitize paper receipts and manage daily intake</p>
         </div>
       </header>
+
+      {currentView === 'dashboard' && (
+        <>
+          <StatCards stats={[
+            { label: 'Pending Scans', value: pendingIntake.length, delta: 'Awaiting validation', trend: 'flat' },
+            { label: 'Digitized Today', value: 14, delta: '+6 vs yesterday', trend: 'up' },
+            { label: 'Avg OCR Confidence', value: '87.3%', delta: '-1.2%', trend: 'down' },
+            { label: 'Bulk Imports', value: 3, delta: 'This month', trend: 'flat' },
+          ]} />
+          <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.25rem' }}>
+            <BarChart title="Weekly Intake Volume" bars={[
+              { label: 'Monday', value: 12, max: 25, accent: 'accent1' },
+              { label: 'Tuesday', value: 18, max: 25, accent: 'accent1' },
+              { label: 'Wednesday', value: 9, max: 25, accent: 'accent1' },
+              { label: 'Thursday', value: 22, max: 25, accent: 'accent5' },
+              { label: 'Friday', value: 14, max: 25, accent: 'accent1' },
+            ]} />
+          </div>
+        </>
+      )}
+
+      {currentView === 'reports' && (
+        <ReportTable
+          title="Intake & Digitization Log"
+          columns={['Batch Ref', 'Client', 'Commodity', 'Qty (MT)', 'OCR Confidence', 'Status']}
+          data={inventoryBatches.map(b => ({
+            'Batch Ref': `#${b.id.toUpperCase()}`,
+            'Client': b.clientName,
+            'Commodity': b.commodity,
+            'Qty (MT)': b.quantity.toLocaleString(),
+            'OCR Confidence': b.ocrConfidence ? `${b.ocrConfidence}%` : 'N/A',
+            'Status': b.status,
+          }))}
+        />
+      )}
 
       <div className={styles.tabs}>
         <button 
